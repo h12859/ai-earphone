@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在线客服</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
+body { background: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+.chat { width: 380px; height: 600px; background: #fff; border-radius: 12px; box-shadow: 0 2px 20px rgba(0,0,0,.12); display: flex; flex-direction: column; overflow: hidden; }
+
+/* 头部 */
+.header { background: #1a73e8; color: #fff; padding: 16px 20px; }
+.header h2 { font-size: 16px; font-weight: 600; }
+.header p { font-size: 12px; opacity: .85; margin-top: 2px; }
+
+/* 消息区 */
+.msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.msg { max-width: 85%; padding: 10px 14px; border-radius: 10px; font-size: 14px; line-height: 1.5; word-break: break-word; }
+.msg.kefu { background: #e8f0fe; align-self: flex-start; border-bottom-left-radius: 4px; }
+.msg.you { background: #1a73e8; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+.msg.time { font-size: 11px; color: #999; text-align: center; padding: 0; background: none; align-self: center; }
+
+/* 输入区 */
+.inputs { border-top: 1px solid #eee; padding: 12px 16px; display: flex; gap: 8px; }
+.inputs input { flex: 1; border: 1px solid #ddd; border-radius: 20px; padding: 10px 16px; font-size: 14px; outline: none; }
+.inputs input:focus { border-color: #1a73e8; }
+.inputs button { background: #1a73e8; color: #fff; border: none; border-radius: 20px; padding: 10px 18px; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.inputs button:hover { background: #1557b0; }
+</style>
+</head>
+<body>
+
+<div class="chat">
+  <div class="header">
+    <h2>💬 在线客服</h2>
+    <p>您好，请问有什么可以帮您？</p>
+  </div>
+
+  <div class="msgs" id="msgs"></div>
+
+  <div class="inputs">
+    <input id="input" placeholder="输入消息..." onkeydown="if(event.key==='Enter') send()">
+    <button onclick="send()">发送</button>
+  </div>
+</div>
+
+<script>
+const autoReplies = [
+  "好的，我帮您查一下~",
+  "这个问题需要转接技术部门，请稍等。",
+  "建议您先重启一下设备试试。",
+  "您的反馈我已经记录了，会尽快处理。",
+  "不客气，祝您生活愉快！😊",
+  "请问还有其它问题吗？",
+  "您好，请提供您的订单号，我帮您查询。",
+  "抱歉让您久等了，正在为您处理中。"
+];
+
+function addMsg(text, who, time) {
+  const box = document.getElementById('msgs');
+  if (time) {
+    const t = document.createElement('div');
+    t.className = 'msg time';
+    t.textContent = time;
+    box.appendChild(t);
+  }
+  const d = document.createElement('div');
+  d.className = 'msg ' + who;
+  d.textContent = text;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function send() {
+  const input = document.getElementById('input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+
+  addMsg(text, 'you');
+  setTimeout(() => {
+    const reply = autoReplies[Math.floor(Math.random() * autoReplies.length)];
+    addMsg(reply, 'kefu');
+  }, 600 + Math.random() * 800);
+}
+
+// 开场白
+addMsg('您好！我是AI客服小智，很高兴为您服务 😊', 'kefu');
+addMsg('', '', '今天 ' + new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'}));
+</script>
+</body>
+</html>

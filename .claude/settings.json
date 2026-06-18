@@ -1,0 +1,7 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "bash D:/hejia/Claude/.claude/statusline-command.sh"
+  },
+  "language": "chinese"
+}
